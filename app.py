@@ -455,6 +455,22 @@ POLICY_ANNOUNCEMENT = (
     "Thank you, team. Have a great day!"
 )
 
+THANKSGIVING_DAY_2026_MESSAGE = (
+    "🐮 CFA Sidekick | Happy Thanksgiving! 🦃🍂\n"
+    "\n"
+    "Happy Thanksgiving, team! ❤️\n"
+    "\n"
+    "Today, we want to take a moment to recognize and appreciate each and every one of you.\n"
+    "\n"
+    "Whether you're serving guests, preparing meals, supporting your teammates, or helping things run smoothly behind the scenes, your hard work and dedication never go unnoticed.\n"
+    "\n"
+    "We're grateful for the energy, commitment, and teamwork you bring to Chick-fil-A Chamblee Plaza every day. Each of you plays an important role in making our team what it is.\n"
+    "\n"
+    "🦃 We hope you enjoy this Thanksgiving surrounded by family, friends, and loved ones. Take some time to relax, recharge, and enjoy the holiday!\n"
+    "\n"
+    "From our Chick-fil-A family to yours, Happy Thanksgiving! ❤️🐄"
+)
+
 SCHEDULE_RELEASE_NOV_22_28 = (
     "🐮 CFA Sidekick | New Schedule Released!\n"
     "📅 Hey team! The schedule for November 22–28, 2026 is now available in HotSchedules!\n"
@@ -704,6 +720,14 @@ def scheduled_schedule_release_nov_22_28():
     if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
         return "Unauthorized", 401
     send_groupme_message(SCHEDULE_RELEASE_NOV_22_28)
+    return "OK", 200
+
+@app.route("/scheduled/thanksgiving-2026", methods=["GET"])
+def scheduled_thanksgiving_2026():
+    token = request.args.get("token", "")
+    if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
+        return "Unauthorized", 401
+    send_groupme_message(THANKSGIVING_DAY_2026_MESSAGE)
     return "OK", 200
 
 if __name__ == "__main__":
