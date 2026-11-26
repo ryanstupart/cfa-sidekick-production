@@ -460,15 +460,29 @@ THANKSGIVING_DAY_2026_MESSAGE = (
     "\n"
     "Happy Thanksgiving, team! ❤️\n"
     "\n"
-    "Today, we want to take a moment to recognize and appreciate each and every one of you.\n"
+    "Today, we're grateful for each of you and the hard work, care, and teamwork you bring to Chick-fil-A Chamblee Plaza. Whether you're serving guests or working behind the scenes, you make a difference.\n"
     "\n"
-    "Whether you're serving guests, preparing meals, supporting your teammates, or helping things run smoothly behind the scenes, your hard work and dedication never go unnoticed.\n"
+    "🧡 Today, let's unplug, recharge, and enjoy some well-deserved time with family and loved ones. Work can wait until tomorrow!\n"
     "\n"
-    "We're grateful for the energy, commitment, and teamwork you bring to Chick-fil-A Chamblee Plaza every day. Each of you plays an important role in making our team what it is.\n"
+    "For those returning tomorrow, let's come back refreshed, ready to support one another and finish the week strong.\n"
     "\n"
-    "🦃 We hope you enjoy this Thanksgiving surrounded by family, friends, and loved ones. Take some time to relax, recharge, and enjoy the holiday!\n"
+    "From our Chick-fil-A family to yours, Happy Thanksgiving! 🐄❤️"
+)
+
+SCHEDULE_RELEASE_NOV_29_DEC_5 = (
+    "🐮 CFA Sidekick | New Schedule Released! 📅\n"
     "\n"
-    "From our Chick-fil-A family to yours, Happy Thanksgiving! ❤️🐄"
+    "Hey team! The schedule for November 29–December 5, 2026 is now available in HotSchedules!\n"
+    "\n"
+    "✅ Please review your shifts, plan ahead, and make sure your availability is up to date.\n"
+    "\n"
+    "⏰ Need time off? Submit requests in HotSchedules as early as possible and wait for approval. Texting a leader does NOT count as an official request, and a text cannot override a blocked date.\n"
+    "\n"
+    "📌 If the request deadline has passed, you may mark “Prefer Not to Work” in HotSchedules, but that is a preference—not an approved day off.\n"
+    "\n"
+    "💪 As we head into December, let's keep supporting each other, showing up ready, and giving our guests our best. Every role matters, and your teamwork makes the difference!\n"
+    "\n"
+    "Thank you, team! 🐄❤️"
 )
 
 SCHEDULE_RELEASE_NOV_22_28 = (
@@ -728,6 +742,14 @@ def scheduled_thanksgiving_2026():
     if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
         return "Unauthorized", 401
     send_groupme_message(THANKSGIVING_DAY_2026_MESSAGE)
+    return "OK", 200
+
+@app.route("/scheduled/schedule-release-nov-29-dec-5", methods=["GET"])
+def scheduled_schedule_release_nov_29_dec_5():
+    token = request.args.get("token", "")
+    if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
+        return "Unauthorized", 401
+    send_groupme_message(SCHEDULE_RELEASE_NOV_29_DEC_5)
     return "OK", 200
 
 if __name__ == "__main__":
