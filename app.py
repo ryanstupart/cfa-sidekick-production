@@ -469,6 +469,26 @@ THANKSGIVING_DAY_2026_MESSAGE = (
     "From our Chick-fil-A family to yours, Happy Thanksgiving! 🐄❤️"
 )
 
+SCHEDULE_RELEASE_DEC_6_12 = (
+    "🐮 CFA Sidekick | New Schedule Released! 📅\n"
+    "\n"
+    "Hey team! 👋\n"
+    "\n"
+    "The schedule for December 6–12, 2026 is now available in HotSchedules!\n"
+    "\n"
+    "📱 Please take a moment to review your shifts, plan ahead, and make sure your availability is up to date.\n"
+    "\n"
+    "⏰ Friendly reminder: All time-off requests must be submitted through HotSchedules and approved. Texting a leader does not count as an official request. Please submit requests as early as possible!\n"
+    "\n"
+    "💪 A little motivation for the week:\n"
+    "\n"
+    "As we continue through this busy holiday season, remember that every shift is an opportunity to make a difference. Whether you're serving guests, preparing orders, or supporting your teammates, the little things you do matter.\n"
+    "\n"
+    "Let's continue showing up for one another, bringing positive energy, and taking pride in the work we do. Great teams aren't built by one person—they're built by everyone working together. ❤️\n"
+    "\n"
+    "Let's make it another great week, team! 🐄✨"
+)
+
 SCHEDULE_RELEASE_NOV_29_DEC_5 = (
     "🐮 CFA Sidekick | New Schedule Released! 📅\n"
     "\n"
@@ -750,6 +770,14 @@ def scheduled_schedule_release_nov_29_dec_5():
     if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
         return "Unauthorized", 401
     send_groupme_message(SCHEDULE_RELEASE_NOV_29_DEC_5)
+    return "OK", 200
+
+@app.route("/scheduled/schedule-release-dec-6-12", methods=["GET"])
+def scheduled_schedule_release_dec_6_12():
+    token = request.args.get("token", "")
+    if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
+        return "Unauthorized", 401
+    send_groupme_message(SCHEDULE_RELEASE_DEC_6_12)
     return "OK", 200
 
 if __name__ == "__main__":
