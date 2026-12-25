@@ -469,6 +469,26 @@ THANKSGIVING_DAY_2026_MESSAGE = (
     "From our Chick-fil-A family to yours, Happy Thanksgiving! 🐄❤️"
 )
 
+CHRISTMAS_DAY_2026_MESSAGE = (
+    "🐮 CFA Sidekick | Merry Christmas! 🎄🎅\n"
+    "\n"
+    "Well… apparently everyone was up at 2 AM wishing each other a Merry Christmas, and I’m just now catching up. Even the cow needed some sleep! 😂\n"
+    "\n"
+    "But better late than never!\n"
+    "\n"
+    "Merry Christmas to our entire Chick-fil-A Chamblee Plaza family! ❤️\n"
+    "\n"
+    "Thank you for your hard work, dedication, and all the memories we’ve made together this year.\n"
+    "\n"
+    "Enjoy your day off, spend time with your loved ones, eat some good food, and get some well-deserved rest!\n"
+    "\n"
+    "May your Christmas be filled with happiness, laughter, and blessings.\n"
+    "\n"
+    "And remember, the only chicken you should be worried about today is what’s on your dinner plate! 😂\n"
+    "\n"
+    "Merry Christmas, team! 🎄🐄❤️"
+)
+
 SCHEDULE_RELEASE_DEC_20_26 = (
     "🐮 CFA Sidekick | New Schedule Released! 📅\n"
     "\n"
@@ -840,6 +860,14 @@ def scheduled_schedule_release_dec_20_26():
     if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
         return "Unauthorized", 401
     send_groupme_message(SCHEDULE_RELEASE_DEC_20_26)
+    return "OK", 200
+
+@app.route("/scheduled/christmas-2026", methods=["GET"])
+def scheduled_christmas_2026():
+    token = request.args.get("token", "")
+    if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
+        return "Unauthorized", 401
+    send_groupme_message(CHRISTMAS_DAY_2026_MESSAGE)
     return "OK", 200
 
 if __name__ == "__main__":
