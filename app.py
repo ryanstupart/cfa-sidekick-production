@@ -870,6 +870,14 @@ def scheduled_christmas_2026():
     send_groupme_message(CHRISTMAS_DAY_2026_MESSAGE)
     return "OK", 200
 
+@app.route("/scheduled/coverage-reminder", methods=["GET"])
+def scheduled_coverage_reminder():
+    token = request.args.get("token", "")
+    if not SCHEDULE_SECRET or token != SCHEDULE_SECRET:
+        return "Unauthorized", 401
+    send_groupme_message(COVERAGE_REMINDER)
+    return "OK", 200
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
